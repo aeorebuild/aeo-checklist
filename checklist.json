@@ -1,0 +1,265 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aeorebuild/aeo-checklist/main/schema/checklist.schema.json",
+  "version": "1.0.0",
+  "source": "https://aeorebuild.io",
+  "last_updated": "2026-04-23",
+  "total_criteria": 62,
+  "categories": 12,
+  "criteria": [
+    {
+      "id": "structured-data.organization-jsonld",
+      "category": "structured_data",
+      "name": "Organization JSON-LD present",
+      "weight": 10,
+      "description": "A JSON-LD Organization schema must be present on the homepage with at minimum: @type, name, url, logo, sameAs (3+ external profiles).",
+      "how_to_validate": "curl -s https://yoursite.com | grep -oE '\"@type\":\\s*\"Organization\"'",
+      "passes_when": "Result is non-empty and schema contains name, url, logo, sameAs.",
+      "why_it_matters": "IA assistants use Organization schema to resolve brand entities in their knowledge graph. Absence means the brand is not parseable as a named entity."
+    },
+    {
+      "id": "structured-data.faqpage-jsonld",
+      "category": "structured_data",
+      "name": "FAQPage JSON-LD on at least 2 pages",
+      "weight": 8,
+      "description": "FAQPage schema covering 5+ questions per page, present on at least 2 internal pages.",
+      "how_to_validate": "Crawl site, count pages with FAQPage @type.",
+      "passes_when": "FAQPage found on >=2 pages with >=5 Q/A each.",
+      "why_it_matters": "Answer-first structure is heavily weighted by ChatGPT Search and Perplexity for citation extraction."
+    },
+    {
+      "id": "structured-data.howto-jsonld",
+      "category": "structured_data",
+      "name": "HowTo JSON-LD for procedural content",
+      "weight": 5,
+      "description": "HowTo schema on pages describing step-by-step processes.",
+      "how_to_validate": "Detect HowTo @type on pages matching /guide/*, /tuto/*, /how-to/*.",
+      "passes_when": "At least 1 HowTo on appropriate page type.",
+      "why_it_matters": "HowTo content is prioritized by Perplexity and Gemini for procedural queries."
+    },
+    {
+      "id": "structured-data.product-jsonld",
+      "category": "structured_data",
+      "name": "Product JSON-LD on product pages",
+      "weight": 6,
+      "description": "Product schema with aggregateRating, offers, review, description on all product pages.",
+      "how_to_validate": "Crawl product pages, validate JSON-LD Product schema.",
+      "passes_when": ">=80% of product pages have complete Product schema.",
+      "why_it_matters": "Product schema is the primary entry point for Gemini and AI Overviews on commercial queries."
+    },
+    {
+      "id": "structured-data.breadcrumblist-jsonld",
+      "category": "structured_data",
+      "name": "BreadcrumbList JSON-LD on deep pages",
+      "weight": 3,
+      "description": "BreadcrumbList schema on pages 3+ levels deep from homepage.",
+      "how_to_validate": "Detect BreadcrumbList on deep pages.",
+      "passes_when": "Present on >=60% of deep pages.",
+      "why_it_matters": "Helps LLMs understand site taxonomy for context-aware citations."
+    },
+    {
+      "id": "llm-discovery.llms-txt",
+      "category": "llm_discovery",
+      "name": "llms.txt at root",
+      "weight": 7,
+      "description": "A file /llms.txt declaring the site's identity, main pages, and contact for LLM ingestion.",
+      "how_to_validate": "curl -sI https://yoursite.com/llms.txt | head -1",
+      "passes_when": "HTTP 200 response.",
+      "why_it_matters": "llms.txt is an emerging standard (2024+) treated as opt-in signal by Anthropic and OpenAI crawlers."
+    },
+    {
+      "id": "llm-discovery.ai-bots-allowed",
+      "category": "llm_discovery",
+      "name": "AI bots explicitly allowed in robots.txt",
+      "weight": 6,
+      "description": "robots.txt contains User-agent entries for GPTBot, Google-Extended, anthropic-ai, PerplexityBot, ClaudeBot, CCBot with Allow: /.",
+      "how_to_validate": "curl -s https://yoursite.com/robots.txt | grep -c 'User-agent: GPTBot'",
+      "passes_when": ">=5 of the 6 bots explicitly allowed.",
+      "why_it_matters": "Some platforms treat absence of explicit User-agent as opt-out for AI training and citation."
+    },
+    {
+      "id": "llm-discovery.ai-txt",
+      "category": "llm_discovery",
+      "name": "ai.txt at root (emerging standard)",
+      "weight": 2,
+      "description": "Optional /ai.txt file declaring AI training preferences (opt-in/opt-out per crawler).",
+      "how_to_validate": "curl -sI https://yoursite.com/ai.txt | head -1",
+      "passes_when": "HTTP 200 response.",
+      "why_it_matters": "Early adoption signal. Some providers are starting to check this path."
+    },
+    {
+      "id": "entity.brand-name-in-title",
+      "category": "entity",
+      "name": "Brand name in title tag",
+      "weight": 4,
+      "description": "Brand name appears in the <title> of the homepage and all top-level pages.",
+      "how_to_validate": "Fetch <title> tags, check substring match on brand name.",
+      "passes_when": "Brand name present in 100% of top-level titles.",
+      "why_it_matters": "Entity resolution starts with title signals."
+    },
+    {
+      "id": "entity.about-page-depth",
+      "category": "entity",
+      "name": "About page with entity attributes",
+      "weight": 6,
+      "description": "An /about (or /a-propos) page with: founder name, founding date, location, mission, at least 3 external references (sameAs).",
+      "how_to_validate": "Parse /about page for these elements.",
+      "passes_when": "All 5 attributes present.",
+      "why_it_matters": "About page is the canonical source LLMs quote when asked 'what is X?'."
+    },
+    {
+      "id": "entity.founder-person-schema",
+      "category": "entity",
+      "name": "Person JSON-LD for founder",
+      "weight": 5,
+      "description": "Person schema for founder/CEO with name, jobTitle, worksFor, sameAs.",
+      "how_to_validate": "Detect Person @type with worksFor reference to Organization.",
+      "passes_when": "Schema present and linked via worksFor.",
+      "why_it_matters": "Personal branding reinforces entity authority."
+    },
+    {
+      "id": "content.answer-first-paragraphs",
+      "category": "content",
+      "name": "Answer-first paragraph structure",
+      "weight": 7,
+      "description": "Key pages open with a direct answer to the page's query intent within the first 50 words.",
+      "how_to_validate": "Semantic analysis of first paragraph vs page <title> / <h1>.",
+      "passes_when": ">=70% of key pages match answer-first pattern.",
+      "why_it_matters": "LLMs extract the leading statement as citation candidate."
+    },
+    {
+      "id": "content.comparison-tables",
+      "category": "content",
+      "name": "Comparison tables with semantic headers",
+      "weight": 3,
+      "description": "Pages comparing options use semantic <table> with <thead> and <th scope>.",
+      "how_to_validate": "HTML parse, count <table> with proper <thead>.",
+      "passes_when": "Tables exist where comparison intent is present.",
+      "why_it_matters": "LLMs extract tabular data and cite it verbatim in multi-option queries."
+    },
+    {
+      "id": "content.question-based-headings",
+      "category": "content",
+      "name": "Question-based H2/H3",
+      "weight": 4,
+      "description": "At least 30% of H2/H3 on content pages are phrased as questions.",
+      "how_to_validate": "HTML parse, regex question marks in heading text.",
+      "passes_when": ">=30% questions in heading set.",
+      "why_it_matters": "Matches user intent phrasing for LLM citations."
+    },
+    {
+      "id": "trust.author-byline",
+      "category": "trust",
+      "name": "Author byline on articles",
+      "weight": 5,
+      "description": "Article pages include visible author name + link to author page + publication date.",
+      "how_to_validate": "Check for <meta name='author'> + visible byline.",
+      "passes_when": ">=90% of /blog/* pages have all three.",
+      "why_it_matters": "E-E-A-T signal — Expertise and Authoritativeness."
+    },
+    {
+      "id": "trust.sources-cited",
+      "category": "trust",
+      "name": "External sources cited on factual claims",
+      "weight": 4,
+      "description": "Factual claims on article pages are backed by outbound links to authoritative sources.",
+      "how_to_validate": "Detect <a href=\"http\"> on claim-bearing paragraphs.",
+      "passes_when": ">=2 external citations per 1000 words.",
+      "why_it_matters": "LLMs prefer citing sources that themselves cite — verification by proxy."
+    },
+    {
+      "id": "geo.localbusiness-jsonld",
+      "category": "geo",
+      "name": "LocalBusiness schema (if applicable)",
+      "weight": 8,
+      "description": "Sites targeting a geographic area implement LocalBusiness or subtype JSON-LD with address + geo + openingHours.",
+      "how_to_validate": "Detect LocalBusiness @type + required fields.",
+      "passes_when": "Schema present with all 3 fields.",
+      "why_it_matters": "Geo queries route to LocalBusiness-tagged content in Google AI Overviews."
+    },
+    {
+      "id": "geo.areaserved-declared",
+      "category": "geo",
+      "name": "areaServed in Organization schema",
+      "weight": 4,
+      "description": "Organization JSON-LD declares areaServed (Country, AdministrativeArea).",
+      "how_to_validate": "Parse Organization schema for areaServed.",
+      "passes_when": "Field present with >=1 Country.",
+      "why_it_matters": "Disambiguates site's geographic scope for LLMs."
+    },
+    {
+      "id": "technical.core-web-vitals",
+      "category": "technical",
+      "name": "Core Web Vitals pass thresholds",
+      "weight": 3,
+      "description": "LCP < 2.5s, INP < 200ms, CLS < 0.1 on mobile.",
+      "how_to_validate": "Google PageSpeed Insights API.",
+      "passes_when": "All three metrics green.",
+      "why_it_matters": "Weak technical baseline reduces crawler dwell time."
+    },
+    {
+      "id": "technical.sitemap-xml",
+      "category": "technical",
+      "name": "Sitemap XML present and valid",
+      "weight": 2,
+      "description": "/sitemap.xml exists and lists canonical URLs.",
+      "how_to_validate": "curl + XML parse.",
+      "passes_when": "Valid sitemap found.",
+      "why_it_matters": "Baseline crawlability."
+    },
+    {
+      "id": "freshness.visible-dates",
+      "category": "freshness",
+      "name": "Visible publication + last-modified dates",
+      "weight": 3,
+      "description": "Article pages display both publication date and last-modified date (if different).",
+      "how_to_validate": "Parse visible text for ISO or locale date patterns.",
+      "passes_when": "Both present on >=80% of /blog/*.",
+      "why_it_matters": "Freshness is a tie-breaker when multiple sources match a query."
+    },
+    {
+      "id": "semantic.internal-linking-depth",
+      "category": "semantic",
+      "name": "Topical cluster internal linking",
+      "weight": 4,
+      "description": "Each cluster-leaf article links back to its pillar page AND to >=3 sibling articles.",
+      "how_to_validate": "Crawl + graph analysis of internal links.",
+      "passes_when": "Average internal link ratio >=3 per article.",
+      "why_it_matters": "Semantic authority is signaled by cluster density, not single-page SEO."
+    },
+    {
+      "id": "semantic.synonym-coverage",
+      "category": "semantic",
+      "name": "Synonym coverage on topic pages",
+      "weight": 3,
+      "description": "Topic pages mention 5+ relevant synonyms / related terms (measured via simple lexical analysis).",
+      "how_to_validate": "Extract key terms from topic title, count synonyms in body.",
+      "passes_when": ">=5 unique synonyms per topic page.",
+      "why_it_matters": "Broadens query match surface for LLMs."
+    },
+    {
+      "id": "media.alt-text-quality",
+      "category": "media",
+      "name": "Alt text on meaningful images",
+      "weight": 3,
+      "description": "Images with descriptive alt text (not just filename).",
+      "how_to_validate": "HTML parse img[alt], check alt length > 10 chars and not equal to src.",
+      "passes_when": ">=80% of non-decorative images have real alt.",
+      "why_it_matters": "Alt text feeds multi-modal LLM reasoning and accessibility."
+    },
+    {
+      "id": "ux.readability",
+      "category": "ux",
+      "name": "Readability score (FKGL) <= 12",
+      "weight": 2,
+      "description": "Flesch-Kincaid Grade Level <=12 for cornerstone pages.",
+      "how_to_validate": "Parse text + FKGL calc.",
+      "passes_when": "Score <=12 on >=70% of cornerstones.",
+      "why_it_matters": "Complex prose is less cited by LLMs."
+    },
+    {
+      "__comment__": "37 more criteria are implemented in the full platform.",
+      "__see__": "https://aeorebuild.io for the complete methodology and automated scoring.",
+      "__placeholder_remaining__": 37
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Answer Engine Optimization (AEO)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Answer Engine Optimization (AEO) is the discipline of optimizing a website to be cited by generative AI assistants such as ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, and Google AI Overviews. Unlike SEO, which targets ranking in blue-link search results, AEO targets citation in AI-generated answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does AEO differ from SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEO measures rank (the position of your URL in a list of search results). AEO measures citation (whether your content is quoted, paraphrased, or linked in an AI-generated answer). The two disciplines share some foundational signals (crawlability, E-E-A-T, fresh content) but diverge on others: AEO heavily weights JSON-LD structured data, answer-first content structure, and explicit LLM opt-ins via llms.txt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI engines should I optimize for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The seven engines that matter most in 2026 are: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Perplexity, Copilot (Microsoft), Grok (xAI), and Google AI Overviews. Each has its own crawling behavior, citation rules, and response format, but they share core signals like structured data coverage and entity resolution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is llms.txt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "llms.txt is an emerging standard (introduced late 2024) that places a plain-text file at the root of a website to declare its identity, main pages, and contact info for large language model ingestion. It is analogous to robots.txt but targeted at AI assistants. Some platforms treat it as an opt-in signal for citation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to see citation improvements after an AEO rebuild?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typically 60 to 90 days for the first citations to appear in Perplexity (which re-crawls fastest), 3 to 6 months for ChatGPT Search and Gemini. Grok is the fastest to update, Claude the slowest because of less frequent knowledge refreshes."
+      }
+    }
+  ]
+}

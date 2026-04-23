@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to check if your website is cited by ChatGPT",
+  "description": "A 5-step procedure to verify whether ChatGPT Search references your website when asked about your brand or industry.",
+  "totalTime": "PT5M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "A ChatGPT account (free tier is sufficient)"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "A list of your target brand and industry queries"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open ChatGPT with Search enabled",
+      "text": "Go to chat.openai.com, sign in, and ensure that the 'Search' option is enabled in the composer (the globe icon must be active)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Query your brand name directly",
+      "text": "Type a direct brand query such as 'What is [your brand name]?' or 'Tell me about [your brand name].' Observe the response carefully — is your website cited as a source? Are the facts correct?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Query an industry question where you should be an authority",
+      "text": "Type an open industry question related to your expertise, e.g. 'What is the best platform for X?' where X is your domain. Check if your website appears among the cited sources."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Query your main competitors and compare",
+      "text": "Run the same queries against 2 or 3 main competitors. Are they cited more often than you? On which queries? Note the pattern — it reveals content gaps."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Document your baseline",
+      "text": "Record the number of queries where your site was cited vs not cited. This baseline lets you measure the impact of any AEO optimization work over the next 60 to 90 days."
+    }
+  ]
+}

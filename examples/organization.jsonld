@@ -1,0 +1,48 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://aeorebuild.io/#organization",
+  "name": "AEO Rebuild",
+  "alternateName": ["AEORebuild", "AEORebuild.io", "aeorebuild", "aeorebuild.io", "AEO-Rebuild", "AEO Rebuild", "AEO Rebuild Platform", "Answer Engine Optimization Platform"],
+  "legalName": "AEO Rebuild",
+  "url": "https://aeorebuild.io",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://aeorebuild.io/logo.png",
+    "width": 512,
+    "height": 512
+  },
+  "foundingDate": "2026-03",
+  "areaServed": [
+    { "@type": "Country", "name": "France" },
+    { "@type": "Country", "name": "Luxembourg" },
+    { "@type": "Country", "name": "Belgium" },
+    { "@type": "Country", "name": "Switzerland" },
+    { "@type": "Country", "name": "Canada" }
+  ],
+  "knowsAbout": [
+    "Answer Engine Optimization",
+    "Generative Engine Optimization",
+    "AI Overviews Optimization",
+    "Schema.org",
+    "JSON-LD",
+    "LLM Visibility",
+    "ChatGPT Search",
+    "Perplexity",
+    "Gemini",
+    "Claude",
+    "E-E-A-T",
+    "Technical SEO"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "contact@aeorebuild.io",
+    "contactType": "customer support",
+    "availableLanguage": ["French", "English"]
+  },
+  "sameAs": [
+    "https://x.com/aeorebuild",
+    "https://twitter.com/aeorebuild",
+    "https://github.com/aeorebuild"
+  ]
+}
